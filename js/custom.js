@@ -29,12 +29,16 @@
         });
         
         // Initialisation des carousels
-        function initCarousels() {
-            $('#quote-carousel, #bannerCarousel').carousel({
-                pause: true,
-                interval: 4000
-            });
-        }
+      function initCarousels() {
+    $('#quote-carousel, #bannerCarousel').each(function() {
+        var $this = $(this);
+        $this.carousel({
+            pause: true,
+            interval: $this.data('interval') || 40000 // si pas défini en HTML → 40s par défaut
+        });
+    });
+}
+
 
         //Scroll Spy
         if($(".scrollspy").length>0) {
