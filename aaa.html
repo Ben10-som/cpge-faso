@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>CPGE Faso - Actualités</title>
+    <meta name="description" content="Actualités et dernières nouvelles des Classes Préparatoires aux Grandes Écoles du Burkina Faso">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap & Font Awesome CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --success-color: #059669;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-sm);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            transition: all 0.3s ease;
+            margin: 0 0.5rem;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background: var(--primary-color);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        /* News Section */
+        .news-section {
+            padding: 8rem 0 4rem;
+        }
+
+        .news-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: white;
+        }
+
+        .news-header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .news-header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* News Cards */
+        .news-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .news-card:hover .news-image {
+            transform: scale(1.1);
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 2rem;
+            width: fit-content;
+        }
+
+        .news-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .news-text {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-tags {
+            margin-bottom: 1rem;
+        }
+
+        .news-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), #f97316);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .news-link:hover {
+            color: var(--secondary-color);
+            gap: 0.75rem;
+        }
+
+        /* Enhanced Modal Styles */
+        .modal-news .modal-dialog {
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .modal-news .modal-content {
+            border: none;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            background: white;
+        }
+
+        .modal-news .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 2rem 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-news .modal-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="white" stop-opacity="0.1"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient></defs><ellipse cx="50" cy="0" rx="50" ry="20" fill="url(%23a)"/></svg>') center top/100% 100% no-repeat;
+            pointer-events: none;
+        }
+
+        .modal-news .modal-header .btn-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .modal-news .modal-header .btn-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .modal-news .modal-body {
+            padding: 0;
+            position: relative;
+        }
+
+        .modal-hero-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-news .news-popup-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .modal-news .modal-content:hover .news-popup-image {
+            transform: scale(1.05);
+        }
+
+        .modal-content-section {
+            padding: 2rem;
+        }
+
+        .modal-news .news-popup-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .modal-news .news-popup-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .modal-news .news-popup-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .modal-news .news-popup-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-news .news-popup-content ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-news .news-popup-content li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .modal-news .news-popup-content li::marker {
+            color: var(--primary-color);
+        }
+
+        .modal-news .news-popup-tags {
+            padding: 1.5rem 2rem;
+            background: var(--bg-light);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .modal-news .news-popup-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .modal-news .news-popup-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Modal Animation */
+        .modal.fade .modal-dialog {
+            transform: scale(0.8) translateY(-50px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.show .modal-dialog {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Reading Progress Bar */
+        .reading-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--accent-color), #f97316);
+            border-radius: 0 0 2px 2px;
+            transition: width 0.3s ease;
+            z-index: 10;
+        }
+
+        /* Share Buttons */
+        .share-section {
+            padding: 1.5rem 2rem;
+            background: var(--bg-light);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .share-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .share-btn.facebook { background: #1877f2; }
+        .share-btn.twitter { background: #1da1f2; }
+        .share-btn.linkedin { background: #0077b5; }
+        .share-btn.whatsapp { background: #25d366; }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .news-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+                padding: 0;
+            }
+            
+            .modal-news .modal-dialog {
+                margin: 1rem;
+                max-width: none;
+            }
+            
+            .modal-news .news-popup-title {
+                font-size: 1.5rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg header">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap me-2"></i>CPGE Faso</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-home me-1"></i>Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-book me-1"></i>Bibliothèque</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-trophy me-1"></i>Concours</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-newspaper me-1"></i>Actualités</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i>À propos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="container">
+            <div class="news-header">
+                <h1><i class="fas fa-newspaper me-3"></i>Actualités</h1>
+                <p>Restez informé des dernières nouvelles, événements et opportunités dans le monde des CPGE au Burkina Faso</p>
+            </div>
+
+            <div class="news-grid">
+                <!-- News Card 1 -->
+                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal1">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop" alt="Événement CPGE" class="news-image">
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            15 Mars 2024
+                        </div>
+                        <h3 class="news-title">Journée Portes Ouvertes CPGE 2024</h3>
+                        <p class="news-text">Découvrez les opportunités offertes par les Classes Préparatoires aux Grandes Écoles lors de notre journée portes ouvertes annuelle.</p>
+                        <div class="news-tags">
+                            <span class="news-tag">Événement</span>
+                            <span class="news-tag">Orientation</span>
+                        </div>
+                        <a href="#" class="news-link">
+                            Lire la suite <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal2">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=600&fit=crop" alt="Concours CPGE" class="news-image">
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            10 Mars 2024
+                        </div>
+                        <h3 class="news-title">Résultats du Concours d'Entrée 2024</h3>
+                        <p class="news-text">Les résultats du concours d'entrée aux CPGE sont maintenant disponibles. Consultez la liste des admis.</p>
+                        <div class="news-tags">
+                            <span class="news-tag">Concours</span>
+                            <span class="news-tag">Admission</span>
+                        </div>
+                        <a href="#" class="news-link">
+                            Lire la suite <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal3">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop" alt="Formation CPGE" class="news-image">
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            5 Mars 2024
+                        </div>
+                        <h3 class="news-title">Nouveau Programme de Formation</h3>
+                        <p class="news-text">Découvrez les nouvelles orientations du programme de formation des CPGE pour l'année 2024-2025.</p>
+                        <div class="news-tags">
+                            <span class="news-tag">Formation</span>
+                            <span class="news-tag">Programme</span>
+                        </div>
+                        <a href="#" class="news-link">
+                            Lire la suite <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- News Card 4 -->
+                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal4">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop" alt="Carrière CPGE" class="news-image">
+                    <div class="news-content">
+                        <div class="news-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            1 Mars 2024
+                        </div>
+                        <h3 class="news-title">Forum des Métiers 2024</h3>
+                        <p class="news-text">Les anciens élèves des CPGE partagent leurs expériences professionnelles lors du forum des métiers annuel.</p>
+                        <div class="news-tags">
+                            <span class="news-tag">Carrière</span>
+                            <span class="news-tag">Forum</span>
+                        </div>
+                        <a href="#" class="news-link">
+                            Lire la suite <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Modals -->
+    <!-- Modal 1 -->
+    <div class="modal fade modal-news" id="newsModal1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="reading-progress" id="readingProgress1"></div>
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-calendar-check me-2"></i>Événement Spécial</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-hero-section">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=600&fit=crop" alt="Événement CPGE" class="news-popup-image">
+                    </div>
+                    <div class="modal-content-section">
+                        <div class="news-popup-date">
+                            <i class="fas fa-calendar-alt me-2"></i>
+                            15 Mars 2024
+                        </div>
+                        <h3 class="news-popup-title">Journée Portes Ouvertes CPGE 2024</h3>
+                        <div class="news-popup-content">
+                            <p>La journée portes ouvertes des Classes Préparatoires aux Grandes Écoles du Burkina Faso aura lieu le <strong>samedi 30 mars 2024</strong> de 9h à 17h sur le campus universitaire de Ouagadougou.</p>
+                            
+                            <p>Cet événement annuel est l'occasion idéale pour les futurs bacheliers et leurs parents de découvrir les opportunités exceptionnelles qu'offrent les CPGE :</p>
+                            
+                            <ul>
+                                <li><strong>Les différentes filières proposées</strong> : MPSI, PCSI, BCPST, ECS</li>
+                                <li><strong>Les débouchés prestigieux</strong> après une CPGE</li>
+                                <li><strong>Les conditions d'admission</strong> et le déroulement des concours</li>
+                                <li><strong>La vie étudiante enrichissante</strong> en classe préparatoire</li>
+                                <li><strong>Les témoignages inspirants</strong> d'anciens élèves</li>
+                            </ul>
+                            
+                            <p>Au programme de cette journée exceptionnelle :</p>
+                            <ul>
+                                <li>🏛️ <strong>Visites guidées</strong> des salles de classe et laboratoires ultramodernes</li>
+                                <li>👥 <strong>Rencontres privilégiées</strong> avec les enseignants et étudiants actuels</li>
+                                <li>🎓 <strong>Conférences inspirantes</strong> sur les perspectives après une CPGE</li>
+                                <li>💼 <strong>Témoignages exclusifs</strong> d'anciens élèves maintenant en grandes écoles</li>
+                                <li>📚 <strong>Ateliers pratiques</strong> de préparation aux concours</li>
+                            </ul>
+                            
+                            <p>L'entrée est <strong>libre et gratuite</strong>. Nous vous attendons nombreux pour découvrir l'excellence des CPGE au Burkina Faso et construire votre avenir !</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-popup-tags">
+                    <span class="news-popup-tag"><i class="fas fa-tag me-1"></i>Événement</span>
+                    <span class="news-popup-tag"><i class="fas fa-compass me-1"></i>Orientation</span>
+                    <span class="news-popup-tag"><i class="fas fa-door-open me-1"></i>Portes Ouvertes</span>
+                </div>
+                <div class="share-section">
+                    <p class="share-title">Partager cet article :</p>
+                    <div class="share-buttons">
+                        <a href="#" class="share-btn facebook" onclick="shareArticle('facebook', 1)">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="share-btn twitter" onclick="shareArticle('twitter', 1)">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="share-btn linkedin" onclick="shareArticle('linkedin', 1)">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="share-btn whatsapp" onclick="shareArticle('whatsapp', 1)">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal fade modal-news" id="newsModal2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="reading-progress" id="readingProgress2"></div>
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-trophy me-2"></i>Résultats Officiels</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-hero-section">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&h=600&fit=crop" alt="Concours CPGE" class="news-popup-image">
+                    </div>
+                    <div class="modal-content-section">
+                        <div class="news-popup-date">
+                            <i class="fas fa-calendar-alt me-2"></i>
+                            10 Mars 2024
+                        </div>
+                        <h3 class="news-popup-title">Résultats du Concours d'Entrée 2024</h3>
+                        <div class="news-popup-content">
+                            <p>Les résultats tant attendus du concours d'entrée aux Classes Préparatoires aux Grandes Écoles pour l'année académique <strong>2024-2025</strong> sont désormais disponibles !</p>
+                            
+                            <p>Cette année, nous avons enregistré une participation record avec <strong>1
