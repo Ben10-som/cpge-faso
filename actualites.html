@@ -22,13 +22,14 @@
 		<link href="css/style.css" rel="stylesheet"> 
 		<link href="css/custom.css" rel="stylesheet">
 		<link href="css/styleactu.css" rel="stylesheet">
-		
-        
 	</head>
 
 	<body class="no-trans">
-	<!-- header start -->
-  		<header class="header fixed clearfix navbar navbar-fixed-top">
+		<!-- scrollToTop -->
+		<div class="scrollToTop"><i class="icon-up-open-big"></i></div>
+
+		<!-- header start -->
+		<header class="header fixed clearfix navbar navbar-fixed-top">
 			<div class="container">
 				<div class="row">
 					<div class="col-md-4">
@@ -76,9 +77,9 @@
 										<div class="collapse navbar-collapse scrollspy smooth-scroll" id="navbar-collapse-1">
 											<ul class="nav navbar-nav navbar-right">
 												<li><a href="index.html">Accueil</a></li>
-												<li ><a href="biblio.html">Bibliothèque et ressources</a></li>
-												<li class="active"><a href="concours.html">Concours</a></li>
-												<li ><a href="actualites.html">Actualités</a></li>
+												<li><a href="biblio.html">Bibliothèque et ressources</a></li>
+												<li><a href="concours.html">Concours</a></li>
+												<li class="active"><a href="actualites.html">Actualités</a></li>
 												<li><a href="propos.html">À propos</a></li>
 											</ul>
 										</div>
@@ -97,169 +98,252 @@
 				</div>
 			</div>
 		</header>
-    <!-- header end -->
+		<!-- header end -->
 
-    <!-- News Section -->
-    <section class="news-section">
-        <div class="container">
-            
-            <div class="news-grid">
-                <!-- News Card 1 -->
-                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal1">
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop" alt="Événement CPGE" class="news-image">
-                    <div class="news-content">
-                        <div class="news-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            15 Mars 2024
-                        </div>
-                        <h3 class="news-title">Journée Portes Ouvertes CPGE 2024</h3>
-                        <p class="news-text">Découvrez les opportunités offertes par les Classes Préparatoires aux Grandes Écoles lors de notre journée portes ouvertes annuelle.</p>
-                        <div class="news-tags">
-                            <span class="news-tag">Événement</span>
-                            <span class="news-tag">Orientation</span>
-                        </div>
-                        <a href="#" class="news-link">
-                            Lire la suite <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
+		<!-- News Section -->
+		<section class="news-section">
+			<div class="section-title">
+				<h1>Actualités CPGE</h1>
+				<p>Restez informé des dernières nouvelles et événements</p>
+			</div>
+			
+			<div class="news-grid">
+				<!-- News Card 1 -->
+				<div class="news-card" data-toggle="modal" data-target="#newsModal1">
+					<div class="card-image">
+						<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=600&fit=crop" alt="Événement CPGE">
+						<div class="card-overlay">
+							<i class="fas fa-plus"></i>
+						</div>
+						<div class="card-date">
+							<i class="fas fa-calendar-alt"></i> 15 Mars
+						</div>
+					</div>
+					<div class="card-content">
+						<span class="card-category">Événement</span>
+						<h3 class="card-title">72h des CPGE 2025</h3>
+						<p class="card-excerpt">Découvrez les opportunités offertes par les Classes Préparatoires aux Grandes Écoles du Burkina Faso lors de notre journée portes ouvertes.</p>
+						<a href="#" class="read-more-btn">
+							Lire la suite <i class="fas fa-arrow-right"></i>
+						</a>
+					</div>
+				</div>
 
-                <!-- News Card 2 -->
-                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal2">
-                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=600&fit=crop" alt="Concours CPGE" class="news-image">
-                    <div class="news-content">
-                        <div class="news-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            10 Mars 2024
-                        </div>
-                        <h3 class="news-title">Résultats du Concours d'Entrée 2024</h3>
-                        <p class="news-text">Les résultats du concours d'entrée aux CPGE sont maintenant disponibles. Consultez la liste des admis.</p>
-                        <div class="news-tags">
-                            <span class="news-tag">Concours</span>
-                            <span class="news-tag">Admission</span>
-                        </div>
-                        <a href="#" class="news-link">
-                            Lire la suite <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
+				<!-- News Card 2 -->
+				<div class="news-card" data-toggle="modal" data-target="#newsModal2">
+					<div class="card-image">
+						<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=600&fit=crop" alt="Concours CPGE">
+						<div class="card-overlay">
+							<i class="fas fa-plus"></i>
+						</div>
+						<div class="card-date">
+							<i class="fas fa-calendar-alt"></i> 10 Mars
+						</div>
+					</div>
+					<div class="card-content">
+						<span class="card-category">Résultats</span>
+						<h3 class="card-title">Résultats du Concours d'Entrée 2024</h3>
+						<p class="card-excerpt">Les résultats du concours d'entrée aux CPGE sont maintenant disponibles. Consultez la liste des admis sur 1250 candidats.</p>
+						<a href="#" class="read-more-btn">
+							Lire la suite <i class="fas fa-arrow-right"></i>
+						</a>
+					</div>
+				</div>
 
-                <!-- News Card 3 -->
-                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal3">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop" alt="Formation CPGE" class="news-image">
-                    <div class="news-content">
-                        <div class="news-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            5 Mars 2024
-                        </div>
-                        <h3 class="news-title">Nouveau Programme de Formation</h3>
-                        <p class="news-text">Découvrez les nouvelles orientations du programme de formation des CPGE pour l'année 2024-2025.</p>
-                        <div class="news-tags">
-                            <span class="news-tag">Formation</span>
-                            <span class="news-tag">Programme</span>
-                        </div>
-                        <a href="#" class="news-link">
-                            Lire la suite <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
+				<!-- News Card 3 -->
+				<div class="news-card" data-toggle="modal" data-target="#newsModal3">
+					<div class="card-image">
+						<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop" alt="Formation CPGE">
+						<div class="card-overlay">
+							<i class="fas fa-plus"></i>
+						</div>
+						<div class="card-date">
+							<i class="fas fa-calendar-alt"></i> 5 Mars
+						</div>
+					</div>
+					<div class="card-content">
+						<span class="card-category">Formation</span>
+						<h3 class="card-title">Nouveau Programme de Formation</h3>
+						<p class="card-excerpt">Découvrez les nouvelles orientations du programme de formation des CPGE avec des modules innovants en sciences et technologie.</p>
+						<a href="#" class="read-more-btn">
+							Lire la suite <i class="fas fa-arrow-right"></i>
+						</a>
+					</div>
+				</div>
 
-                <!-- News Card 4 -->
-                <div class="news-card" data-bs-toggle="modal" data-bs-target="#newsModal4">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop" alt="Carrière CPGE" class="news-image">
-                    <div class="news-content">
-                        <div class="news-date">
-                            <i class="fas fa-calendar-alt"></i>
-                            1 Mars 2024
-                        </div>
-                        <h3 class="news-title">Forum des Métiers 2024</h3>
-                        <p class="news-text">Les anciens élèves des CPGE partagent leurs expériences professionnelles lors du forum des métiers annuel.</p>
-                        <div class="news-tags">
-                            <span class="news-tag">Carrière</span>
-                            <span class="news-tag">Forum</span>
-                        </div>
-                        <a href="#" class="news-link">
-                            Lire la suite <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+				<!-- News Card 4 -->
+				<div class="news-card" data-toggle="modal" data-target="#newsModal4">
+					<div class="card-image">
+						<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop" alt="Carrière CPGE">
+						<div class="card-overlay">
+							<i class="fas fa-plus"></i>
+						</div>
+						<div class="card-date">
+							<i class="fas fa-calendar-alt"></i> 1 Mars
+						</div>
+					</div>
+					<div class="card-content">
+						<span class="card-category">Carrière</span>
+						<h3 class="card-title">Forum des Métiers 2024</h3>
+						<p class="card-excerpt">Les anciens élèves des CPGE partagent leurs expériences professionnelles dans divers secteurs d'activité.</p>
+						<a href="#" class="read-more-btn">
+							Lire la suite <i class="fas fa-arrow-right"></i>
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
 
-    <!-- Enhanced Modals -->
-    <!-- Modal 1 -->
-    <div class="modal fade modal-news" id="newsModal1" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="reading-progress" id="readingProgress1"></div>
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-calendar-check me-2"></i>Événement Spécial</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="modal-hero-section">
-                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=600&fit=crop" alt="Événement CPGE" class="news-popup-image">
-                    </div>
-                    <div class="modal-content-section">
-                        <div class="news-popup-date">
-                            <i class="fas fa-calendar-alt me-2"></i>
-                            15 Mars 2024
-                        </div>
-                        <h3 class="news-popup-title">Journée Portes Ouvertes CPGE 2024</h3>
-                        <div class="news-popup-content">
-                            <p>La journée portes ouvertes des Classes Préparatoires aux Grandes Écoles du Burkina Faso aura lieu le <strong>samedi 30 mars 2024</strong> de 9h à 17h sur le campus universitaire de Ouagadougou.</p>
-                            
-                            <p>Cet événement annuel est l'occasion idéale pour les futurs bacheliers et leurs parents de découvrir les opportunités exceptionnelles qu'offrent les CPGE :</p>
-                            
-                            <ul>
-                                <li><strong>Les différentes filières proposées</strong> : MPSI, PCSI, BCPST, ECS</li>
-                                <li><strong>Les débouchés prestigieux</strong> après une CPGE</li>
-                                <li><strong>Les conditions d'admission</strong> et le déroulement des concours</li>
-                                <li><strong>La vie étudiante enrichissante</strong> en classe préparatoire</li>
-                                <li><strong>Les témoignages inspirants</strong> d'anciens élèves</li>
-                            </ul>
-                            
-                            <p>Au programme de cette journée exceptionnelle :</p>
-                            <ul>
-                                <li>🏛️ <strong>Visites guidées</strong> des salles de classe et laboratoires ultramodernes</li>
-                                <li>👥 <strong>Rencontres privilégiées</strong> avec les enseignants et étudiants actuels</li>
-                                <li>🎓 <strong>Conférences inspirantes</strong> sur les perspectives après une CPGE</li>
-                                <li>💼 <strong>Témoignages exclusifs</strong> d'anciens élèves maintenant en grandes écoles</li>
-                                <li>📚 <strong>Ateliers pratiques</strong> de préparation aux concours</li>
-                            </ul>
-                            
-                            <p>L'entrée est <strong>libre et gratuite</strong>. Nous vous attendons nombreux pour découvrir l'excellence des CPGE au Burkina Faso et construire votre avenir !</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="news-popup-tags">
-                    <span class="news-popup-tag"><i class="fas fa-tag me-1"></i>Événement</span>
-                    <span class="news-popup-tag"><i class="fas fa-compass me-1"></i>Orientation</span>
-                    <span class="news-popup-tag"><i class="fas fa-door-open me-1"></i>Portes Ouvertes</span>
-                </div>
-                <div class="share-section">
-                    <p class="share-title">Partager cet article :</p>
-                    <div class="share-buttons">
-                        <a href="#" class="share-btn facebook" onclick="shareArticle('facebook', 1)">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="share-btn twitter" onclick="shareArticle('twitter', 1)">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="share-btn linkedin" onclick="shareArticle('linkedin', 1)">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="#" class="share-btn whatsapp" onclick="shareArticle('whatsapp', 1)">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+		<!-- Modals -->
+		<!-- Modal 1 -->
+		<div class="modal fade" id="newsModal1" tabindex="-1" role="dialog">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">Journée Portes Ouvertes CPGE 2024</h4>
+						<button type="button" class="close" data-dismiss="modal">
+							<span>&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=400&fit=crop" alt="Événement CPGE">
+						<h3>Description de l'événement</h3>
+						<p>La journée portes ouvertes des Classes Préparatoires aux Grandes Écoles du Burkina Faso aura lieu le samedi 30 mars 2024 de 9h à 17h sur le campus universitaire de Ouagadougou.</p>
+						<p>Cet événement annuel est l'occasion idéale pour les futurs bacheliers et leurs parents de découvrir les opportunités offertes par les Classes Préparatoires aux Grandes Écoles.</p>
+						<p>Au programme : visites guidées des salles de classe et laboratoires, rencontres avec les enseignants et étudiants actuels, conférences sur les perspectives après une CPGE, et témoignages d'anciens élèves maintenant en grandes écoles.</p>
+						<p>L'entrée est libre et gratuite. Nous vous attendons nombreux pour découvrir l'excellence des CPGE au Burkina Faso !</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+					</div>
+				</div>
+			</div>
+		</div>
 
+		<!-- Modal 2 -->
+		<div class="modal fade" id="newsModal2" tabindex="-1" role="dialog">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">Résultats du Concours d'Entrée 2024</h4>
+						<button type="button" class="close" data-dismiss="modal">
+							<span>&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&h=400&fit=crop" alt="Concours CPGE">
+						<h3>Détails des résultats</h3>
+						<p>Les résultats du concours d'entrée aux CPGE sont maintenant disponibles. Consultez la liste des admis.</p>
+						<p>Cette année, 1250 candidats ont concouru pour les 250 places disponibles dans les différentes filières : MPSI, PCSI, BCPST et ECS.</p>
+						<p>Les listes des admis sont affichées sur les panneaux d'affichage des lycées accueillant les CPGE et sur le site web du ministère de l'Éducation nationale.</p>
+						<p>Les étudiants admis doivent procéder à leur inscription administrative du 15 au 30 mars 2024, sous peine de perdre leur place.</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Modal 3 -->
+		<div class="modal fade" id="newsModal3" tabindex="-1" role="dialog">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">Nouveau Programme de Formation</h4>
+						<button type="button" class="close" data-dismiss="modal">
+							<span>&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200&h=400&fit=crop" alt="Formation CPGE">
+						<h3>Détails du programme</h3>
+						<p>Découvrez les nouvelles orientations du programme de formation des CPGE pour l'année 2024-2025.</p>
+						<p>Le ministère de l'Enseignement supérieur a annoncé une refonte partielle des programmes avec plusieurs nouveautés :</p>
+						<ul>
+							<li>Introduction de nouveaux modules d'algorithmique et de sciences des données en Mathématiques</li>
+							<li>Renforcement des enseignements en énergies renouvelables en Physique</li>
+							<li>Ajout d'un module sur la chimie verte</li>
+							<li>Passage de l'informatique de l'optionnelle à obligatoire en MPSI</li>
+							<li>Introduction d'un module d'anglais scientifique renforcé</li>
+						</ul>
+						<p>Ces changements visent à mieux préparer les étudiants aux évolutions des concours des grandes écoles.</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Modal 4 -->
+		<div class="modal fade" id="newsModal4" tabindex="-1" role="dialog">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title">Forum des Métiers 2024</h4>
+						<button type="button" class="close" data-dismiss="modal">
+							<span>&times;</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=400&fit=crop" alt="Carrière CPGE">
+						<h3>Détails de l'événement</h3>
+						<p>Les anciens élèves des CPGE partagent leurs expériences professionnelles lors du forum des métiers annuel.</p>
+						<p>L'association des anciens élèves des CPGE du Burkina Faso organise son traditionnel Forum des Métiers le vendredi 15 mars 2024 à l'Université de Ouagadougou.</p>
+						<p>Cet événement permet aux étudiants actuels des CPGE de découvrir les débouchés professionnels après une classe préparatoire et une grande école. Plus de 50 anciens élèves viendront partager leur parcours et expérience dans divers secteurs :</p>
+						<ul>
+							<li>Ingénierie : Témoignages d'ingénieurs dans l'aérospatial, le BTP, les énergies, l'informatique</li>
+							<li>Recherche : Chercheurs dans des laboratoires internationaux</li>
+							<li>Entrepreneuriat : Fondateurs de startups africaines à succès</li>
+							<li>Finance : Analystes dans des banques internationales</li>
+							<li>Fonction publique : Hauts fonctionnaires dans des ministères</li>
+						</ul>
+						<p>L'entrée est gratuite mais l'inscription est obligatoire sur le site de l'association des anciens.</p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Footer -->
+		<footer>
+			<div class="footer-content">
+				<div class="copyright">
+					&copy; 2025 CPGE Faso. Tous droits réservés.
+				</div>
+				<div class="footer-links">
+					<a href="#"><i class="fa fa-facebook"></i></a>
+					<a href="#"><i class="fa fa-twitter"></i></a>
+					<a href="#"><i class="fa fa-linkedin"></i></a>
+					<a href="#"><i class="fa fa-instagram"></i></a>
+				</div>
+			</div>
+		</footer>
+
+		<!-- JavaScript -->
+		<script type="text/javascript" src="plugins/jquery.min.js"></script>
+		<script type="text/javascript" src="bootstrap/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="plugins/modernizr.js"></script>
+		<script type="text/javascript" src="plugins/isotope/isotope.pkgd.min.js"></script>
+		<script type="text/javascript" src="plugins/jquery.backstretch.min.js"></script>
+		<script type="text/javascript" src="plugins/jquery.appear.js"></script>
+		<script type="text/javascript" src="js/custom.js"></script>
+		
+		<script>
+			$(document).ready(function() {
+				// Animation au survol des cartes
+				$('.news-card').hover(
+					function() {
+						$(this).addClass('hovered');
+					},
+					function() {
+						$(this).removeClass('hovered');
+					}
+				);
+			});
+		</script>
 	</body>
 </html>
